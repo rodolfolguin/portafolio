@@ -36,7 +36,6 @@ const answers=[];let diagnosis='';
 function bubble(text,mine=false){const p=document.createElement('p');p.className=mine?'dx-mine':'dx-bot';p.textContent=text;log.append(p)}
 function openChat(el){
  opener=el;answers.length=0;diagnosis=a.length===3?a.map((x,i)=>choices[i][x]).join(' · '):'';
- if(el.closest('#skills'))diagnosis='WebForge · Sitio web administrable';
  dialog.showModal();renderChat();
 }
 function renderChat(previous=''){

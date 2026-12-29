@@ -1,0 +1,21 @@
+# Rodolfo Olguín · Brupek Asesores
+
+> Consultor tecnológico en Chile. Trabaja por proyecto en modalidad remota o híbrida. Su experiencia incluye más de diez años de soporte, administración de sistemas y operación tecnológica.
+
+## Servicios
+- [Consultoría y desarrollo](https://rodolfolguin.github.io/portafolio/#servicios): diagnóstico de procesos, automatización e IA, integración de API y planillas, aplicaciones a medida, sitios administrables, Shopify y administración de TI.
+- [Diagnóstico interactivo](https://rodolfolguin.github.io/portafolio/#diagnostico): tres preguntas para identificar una tarea que conviene simplificar.
+
+## Proyectos
+- [Wastos](https://wastos.cl/): registro de comprobantes y control de gastos.
+- [PARDO Café](https://rodolfolguin.github.io/pardo-cafe-web/): vitrina y carta de muestra.
+- [MedInsumos](https://rodolfolguin.github.io/medinsumos/): catálogo de equipos e insumos médicos.
+- [Etiquetas ML](https://rodolfolguin.github.io/etiquetas-ml/): prepara hasta cuatro etiquetas por hoja en el navegador.
+- [Cargok](https://cargok.vercel.app/): plataforma de logística en desarrollo.
+
+## Skills para agentes de IA
+- [Postulaciones laborales](https://github.com/rodolfolguin/postulaciones-laborales-skill): análisis de vacantes y preparación de candidaturas.
+- [WebForge](https://github.com/rodolfolguin/webforge): guía y plantilla técnica para desarrollar sitios administrables.
+
+## Contacto
+- [Consultar a Rodolfo](https://rodolfolguin.github.io/portafolio/#contacto): brupekassores@gmail.com
