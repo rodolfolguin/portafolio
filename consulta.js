@@ -36,12 +36,13 @@ const answers=[];let diagnosis='';
 function bubble(text,mine=false){const p=document.createElement('p');p.className=mine?'dx-mine':'dx-bot';p.textContent=text;log.append(p)}
 function openChat(el){
  opener=el;answers.length=0;diagnosis=a.length===3?a.map((x,i)=>choices[i][x]).join(' · '):'';
+ if(el.closest('#skills'))diagnosis='WebForge · Sitio web administrable';
  dialog.showModal();renderChat();
 }
 function renderChat(previous=''){
  const n=answers.length;input.replaceChildren();log.replaceChildren();
  bubble('Soy el asistente automático de Brupek. Te haré cuatro preguntas para preparar tu consulta.');
- if(diagnosis)bubble('Incluiremos tu diagnóstico: '+diagnosis);
+ if(diagnosis)bubble('Tema de consulta: '+diagnosis);
  for(let i=0;i<n;i++){bubble(prompts[i]);bubble(answers[i],true)}
  const next=v=>{answers.push(v);renderChat()};
  if(n<4){

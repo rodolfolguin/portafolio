@@ -116,7 +116,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
 </style>
-<link rel="stylesheet" href="recorrido.css?v=2"><link rel="stylesheet" href="consulta.css"></head>
+<link rel="stylesheet" href="recorrido.css?v=3"><link rel="stylesheet" href="consulta.css"></head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
 
   <canvas id="dot-grid-canvas" aria-hidden="true"></canvas>
@@ -140,6 +140,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <nav aria-label="Navegación principal" class="flex items-center justify-between border-t border-outline-variant pt-gutter-xs">
           <a href="#servicios" class="font-mono text-mono-sm text-on-surface-variant hover:text-primary" data-design-text-token="mono-sm">Servicios</a>
           <a href="#proyectos" class="font-mono text-mono-sm text-on-surface-variant hover:text-primary" data-design-text-token="mono-sm">Proyectos</a>
+          <a href="#skills" class="font-mono text-mono-sm text-on-surface-variant hover:text-primary" data-design-text-token="mono-sm">Skills</a>
           <a href="#contacto" class="font-mono text-mono-sm text-on-surface-variant hover:text-primary" data-design-text-token="mono-sm">Contacto</a>
         </nav>
       </header>
@@ -507,7 +508,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </article>
           <article class="spotlight-card md:col-span-2 bg-surface-container-low border border-outline-variant rounded-lg overflow-hidden grid md:grid-cols-2 items-center">
-            <button type="button" class="tour-cover" data-project="4" aria-label="Explorar Cargok en dos capturas" aria-haspopup="dialog"><img loading="lazy" width="849" height="642" src="capturas/cargok.webp?v=2" alt="Tabla de traslados de Cargok con estados de prueba"><span>Ver recorrido <b aria-hidden="true">↗</b></span></button>
+            <button type="button" class="tour-cover" data-project="4" aria-label="Explorar Cargok en dos capturas" aria-haspopup="dialog"><img loading="lazy" width="1819" height="865" src="capturas/cargok.webp?v=3" alt="Centro de Control Operativo de Cargok, captura anonimizada"><span>Ver recorrido <b aria-hidden="true">↗</b></span></button>
             <div class="p-gutter-lg flex flex-col gap-gutter-sm">
               <span class="font-mono text-mono-sm text-secondary">LOGÍSTICA Y TRANSPORTE</span>
               <h3 class="font-headline text-headline-md text-on-surface">Cargok</h3>
@@ -519,9 +520,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- 5. Cierre y Contacto -->
+      <section id="skills" aria-labelledby="skills-title">
+ <span class="font-mono text-mono-sm text-primary">03 // SKILLS</span>
+ <h2 id="skills-title">Herramientas para agentes de IA</h2>
+ <p>Estas skills reúnen instrucciones y recursos para que un agente pueda repetir un proceso paso a paso.</p>
+ <div class="skill-pair">
+  <article>
+   <svg viewBox="0 0 440 146" role="img" aria-label="Comparación de un currículum con los requisitos de una vacante">
+    <path fill="#10232d" d="M0 0h440v146H0z"/>
+    <g stroke="#245267" fill="none"><circle cx="220" cy="75" r="126"/><circle cx="220" cy="75" r="95"/><path d="M0 73h440" stroke-dasharray="4 6"/></g>
+    <g transform="rotate(-6 154 75)"><rect x="88" y="20" width="126" height="109" rx="9" fill="#def7ff"/><circle cx="113" cy="44" r="11" fill="#29849d"/><path stroke="#286877" stroke-width="5" d="M134 40h58m-58 10h37M104 68h90m-90 12h70m-70 12h84m-84 12h59"/></g>
+    <rect x="233" y="28" width="122" height="94" rx="9" fill="#0b161f" stroke="#53e2f2"/>
+    <path d="M267 52h70m-70 23h57m-57 23h64" stroke="#8aebff" stroke-width="5"/>
+    <path d="M244 51l5 5 9-11m-14 29 5 5 9-11m-14 29 5 5 9-11" stroke="#4edea3" stroke-width="3" fill="none"/>
+    <circle cx="209" cy="78" r="25" fill="#143e50" stroke="#8aebff" stroke-width="5"/><path stroke="#8aebff" stroke-width="8" stroke-linecap="round" d="M228 97l19 20"/><path stroke="#4edea3" fill="none" stroke-width="4" d="M197 78l8 8 16-18"/>
+   </svg>
+   <div><small>GITHUB · PÚBLICA</small><h3>Postulaciones laborales</h3>
+    <p>Compara una oferta con tu CV, identifica los requisitos y prepara una carta de presentación para esa vacante. También ayuda a completar formularios de postulación.</p>
+    <a href="https://github.com/rodolfolguin/postulaciones-laborales-skill" target="_blank" rel="noopener noreferrer">Ver skill en GitHub ↗</a></div>
+  </article>
+  <article>
+   <svg viewBox="0 0 440 146" role="img" aria-label="WebForge conecta la edición de contenidos con un sitio web">
+    <path fill="#0d2725" d="M0 0h440v146H0z"/>
+    <defs><pattern id="wf-dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#22534c"/></pattern></defs>
+    <path fill="url(#wf-dots)" d="M0 0h440v146H0z"/>
+    <rect x="149" y="16" width="204" height="113" rx="9" stroke="#4edea3" fill="#0e191e"/>
+    <path stroke="#36514c" d="M149 35h204"/><path d="M164 26h24" stroke="#4edea3" stroke-width="5" stroke-dasharray="4 5"/>
+    <rect x="166" y="46" width="170" height="39" rx="5" fill="#1a574f"/>
+    <path d="M252 85l28-28 14 14 14-16 28 30" fill="#4edea3"/>
+    <path d="M174 60h59m-59 10h40" stroke="#cbfff3" stroke-width="4"/>
+    <path d="M167 104h50m8 0h50m8 0h52" stroke="#395457" stroke-width="19"/>
+    <rect x="80" y="47" width="110" height="75" rx="8" fill="#d7fff2" stroke="#46c698"/>
+    <path d="M94 64h82m-82 19h82m-82 19h82" stroke="#447d70" stroke-width="3"/>
+    <g fill="#0c574b"><circle cx="117" cy="64" r="6"/><circle cx="157" cy="83" r="6"/><circle cx="134" cy="102" r="6"/></g>
+   </svg>
+   <div><small>GITHUB · PRIVADA</small><h3>WebForge · Sitios administrables</h3>
+    <p>Guía la creación de un sitio que tu equipo pueda actualizar. Prepara la estructura, la base de datos y el despliegue. El panel de administración se adapta y se prueba en cada proyecto.</p>
+    <button type="button" data-chat>Consultar por WebForge →</button></div>
+  </article>
+ </div>
+</section>
       <section id="contacto" aria-labelledby="contact-title" class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
         <div class="flex flex-col gap-gutter-xs">
-          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">03 // CONTACTO</span>
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">04 // CONTACTO</span>
           <h2 id="contact-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">¿Qué tarea te gustaría simplificar?</h2>
           <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
             Cuéntame en qué parte del proceso se está perdiendo tiempo y vemos cómo resolverlo.
@@ -792,4 +833,4 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
  <div class="tour-panel"><div class="tour-shot"><img id="tour-pic" alt=""><button id="tour-zoom" aria-label="Ampliar captura" aria-pressed="false">⛶</button></div>
  <div class="tour-story"><div class="tour-tabs"><button>Portada</button><button>En acción</button></div><h3 id="tour-title"></h3><p id="tour-text"></p><a id="tour-link" target="_blank" rel="noopener noreferrer"></a></div></div>
  <footer><button id="tour-prev" aria-label="Proyecto anterior">←</button><span id="tour-count" aria-live="polite"></span><button id="tour-next">Siguiente proyecto →</button></footer>
-</dialog><script src="recorrido.js?v=2"></script><script src="consulta.js?v=3"></script></body></html>
+</dialog><script src="recorrido.js?v=3"></script><script src="consulta.js?v=4"></script></body></html>

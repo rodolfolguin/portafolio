@@ -4,7 +4,7 @@
  ['med','MedInsumos','Catálogo médico','Del catálogo a la cotización','Un equipo de compras necesita comparar opciones antes de pedir precios. La portada reúne equipos e insumos por especialidad.','Buscar entre 100 productos','El catálogo permite filtrar los equipos y reunir los de interés en un maletín para solicitar una cotización conjunta.','Explorar catálogo','https://rodolfolguin.github.io/medinsumos/productos/'],
  ['wastos','Wastos','Control de gastos','¿Cuánto gastaste esta semana?','El resumen de Wastos reúne gastos diarios, actividad semanal, categorías y compras recientes en una sola pantalla. Datos de prueba.','Del gasto al análisis','El panel permite cambiar de período, comparar categorías y revisar los comprobantes pendientes. Captura del sistema con datos de prueba.','Visitar Wastos','https://wastos.cl/'],
  ['ml','Etiquetas ML 4×1','Impresión de envíos','Cuatro envíos en una hoja','Imprimir cada etiqueta por separado deja papel sin usar. La herramienta procesa los PDF en el navegador para aprovechar mejor cada hoja.','Preparar la impresión','Esta prueba usa etiquetas ficticias. La vista previa permite comprobar la distribución antes de imprimir, sin compartir documentos de clientes.','Probar herramienta','https://rodolfolguin.github.io/etiquetas-ml/'],
- ['cargok','Cargok','Logística · En desarrollo','¿Qué camiones van en ruta?','La tabla de traslados permite comparar horarios, origen y destino. Los colores distinguen viajes en ruta, en coordinación, sin gestión, en el centro de distribución o en descarga. Datos de prueba.','¿Qué falta por coordinar?','El Centro de coordinación agrupa los pendientes, atrasos y viajes sin conductor. Cada registro muestra quién está a cargo y permite asignar un responsable o consultar el historial. Datos de prueba.','Visitar Cargok','https://cargok.vercel.app/']
+ ['cargok','Cargok','Logística · En desarrollo','Centro de Control Operativo','El panel reúne el estado de los traslados, la disponibilidad de la flota y el monitoreo GPS. Imagen editada para proteger la identidad de conductores y clientes.','¿Qué falta por coordinar?','El Centro de coordinación agrupa los pendientes, atrasos y viajes sin conductor. Cada registro muestra quién está a cargo y permite asignar un responsable o consultar el historial. Datos de prueba.','Visitar Cargok','https://cargok.vercel.app/']
  ];
  const el=id=>document.getElementById('tour'+(id?'-'+id:''));
  const dialog=el(),tabs=[...dialog.querySelectorAll('.tour-tabs button')];
@@ -22,10 +22,10 @@
   const [file,name,category,h1,s1,h2,s2,label,url]=projects[index];
   if(dialog.classList.contains('zoomed'))zoom(false);
   for(const [id,text] of Object.entries({name,index:category,title:n?h2:h1,text:n?s2:s1,count:(index+1)+' / '+projects.length,link:label+' ↗'}))el(id).textContent=text;
-  el('link').href=url;el('pic').src='capturas/'+file+(n?'2':'')+'.webp'+'?v=2';
+  el('link').href=url;el('pic').src='capturas/'+file+(n?'2':'')+'.webp'+'?v=3';
   const cargo=file==='cargok';
   dialog.classList.toggle('cargo',cargo);
-  tabs[0].textContent=cargo?'Traslados':file==='wastos'?'Resumen':'Portada';
+  tabs[0].textContent=cargo?'Panel':file==='wastos'?'Resumen':'Portada';
   tabs[1].textContent=cargo?'Coordinación':file==='wastos'?'Panel':file==='pardo'?'Especialidad':'En acción';
   el('pic').alt=name+' · '+tabs[n].textContent;
   tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));

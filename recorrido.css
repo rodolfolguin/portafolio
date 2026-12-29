@@ -34,10 +34,22 @@ body:has(#tour[open]){overflow:hidden}
 @media(max-width:850px){.tour-panel{display:block}#tour header,#tour footer{padding:10px 14px}.tour-story{padding:16px}.tour-tabs{margin-bottom:12px}.tour-story p{font-size:14px;margin:8px 0 14px}#tour #tour-next{font-size:12px}#tour #tour-zoom{top:auto;bottom:8px;right:8px}#tour header{position:sticky;top:0;z-index:1}#tour-count{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.tour-cover:hover img{transform:none}}
 
-#proyectos .tour-cover[data-project="4"] img{aspect-ratio:849/642;object-fit:contain}
+#proyectos .tour-cover[data-project="4"] img{aspect-ratio:1819/865;object-fit:contain}
 #proyectos .tour-cover[data-project="4"]{background:#0a213f;padding:14px 14px 50px}
 #proyectos .tour-cover[data-project="4"] span{bottom:8px}
 #tour.cargo .tour-shot{background:#0a213f}
 #tour.cargo:not(.zoomed) #tour-pic{height:min(58vh,545px);aspect-ratio:auto;padding:14px}
 #tour.cargo.zoomed #tour-pic{aspect-ratio:auto}
 @media(max-width:850px){#tour.cargo:not(.zoomed) #tour-pic{height:min(72vw,43dvh)}}
+#skills{scroll-margin-top:128px}
+#skills h2{font:700 clamp(25px,3vw,34px)/1.16 Inter,sans-serif;letter-spacing:-.04em;margin:10px 0}
+#skills p{font:400 15px/1.58 Inter,sans-serif;color:#c4c5cc;max-width:72ch}
+.skill-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.skill-pair article{background:#121216;border:1px solid #313139;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.skill-pair svg{width:100%;height:auto}
+.skill-pair article>div{padding:22px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.skill-pair small{font:12px 'JetBrains Mono',monospace;color:#4edea3;letter-spacing:.05em}
+.skill-pair h3{font-size:21px;line-height:1.25;letter-spacing:-.03em;font-weight:650;margin:10px 0}
+.skill-pair a,.skill-pair button{margin-top:auto;padding-top:22px;font:500 14px 'JetBrains Mono',monospace;color:#8aebff}
+.skill-pair a:hover,.skill-pair button:hover{text-decoration:underline}
+@media(max-width:767px){.skill-pair{grid-template-columns:1fr}nav[aria-label="Navegación principal"] a{font-size:12px}nav[aria-label="Navegación principal"]{gap:6px}}
