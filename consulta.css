@@ -43,3 +43,4 @@ body:has(#dx-chat[open]){overflow:hidden}
 .dx-jump:hover{text-decoration:underline}
 #dx-input label input{margin-right:6px}
 @media(max-width:767px){.dx-jump{text-align:center}}
+#dx-input details{margin-top:12px;color:#c5ccd1;font-size:13px}#dx-input summary{cursor:pointer}#dx-input details p{margin:10px 0}

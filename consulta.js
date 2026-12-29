@@ -58,14 +58,14 @@ function renderChat(previous=''){
    form.onsubmit=e=>{e.preventDefault();if(field.value.trim().length<field.minLength){field.setCustomValidity('Agrega un poco más de detalle.');field.reportValidity();return}next(field.value.trim())};input.append(form);
   }
  }else{
-  bubble('Revisa tus respuestas. El envío web se abre en otra pestaña. Si no recibes confirmación, usa tu aplicación de correo.');
+  bubble('Revisa tus respuestas. Se abrirá tu aplicación de correo con el mensaje listo para enviar. Si no se abre, escribe a brupekassores@gmail.com.');
   const form=document.createElement('form');form.method='POST';form.target='_blank';form.rel='noopener';form.action='https://formsubmit.co/'+address;
   const payload={Nombre:answers[2],email:answers[3],Consulta:answers[0],Plazo:answers[1],Diagnostico:diagnosis||'Sin diagnóstico',_subject:'Nueva consulta web | Brupek Asesores',_autoresponse:'Gracias por contactar a Brupek Asesores. Recibimos tu consulta. Rodolfo revisará los antecedentes y responderá al correo indicado.',_next:'https://rodolfolguin.github.io/portafolio/?consulta=recibida#contacto'};
   Object.entries(payload).forEach(([key,val])=>{const h=document.createElement('input');h.type='hidden';h.name=key;h.value=val;form.append(h)});
   const consent=document.createElement('label');consent.innerHTML='<input type="checkbox" required> Acepto enviar mis respuestas a Brupek Asesores mediante FormSubmit para que me contacten. Puede solicitarse un CAPTCHA.';
   const send=button('Enviar consulta ↗',null,'dx-primary');send.type='submit';
-  form.append(consent,send);input.append(form);
-  const mail=document.createElement('a');mail.className='dx-back';mail.href='mailto:'+address+'?subject=Consulta%20web&body='+encodeURIComponent(answers[0]+'\nPlazo: '+answers[1]+'\n'+diagnosis+'\n'+answers[2]+' · '+answers[3]);mail.textContent='Enviar desde mi correo ↗';input.append(mail)
+  form.append(consent,send);
+  const mail=document.createElement('a');mail.className='dx-primary';mail.href='mailto:'+address+'?subject=Consulta%20web&body='+encodeURIComponent(answers[0]+'\nPlazo: '+answers[1]+'\n'+diagnosis+'\n'+answers[2]+' · '+answers[3]);mail.textContent='Enviar desde mi correo ↗';input.append(mail);const alt=document.createElement('details');alt.innerHTML='<summary>Envío web · activación pendiente</summary><p>La entrega por FormSubmit aún no está verificada. Para asegurar el envío, usa tu correo.</p>';alt.append(form);input.append(alt)
  }
  if(n)input.append(button('← Volver',()=>renderChat(answers.pop()),'dx-back'));
  const hint=document.createElement('small');hint.textContent='Evita datos sensibles. Si cierras el chat, se borrará el borrador.';input.append(hint);
