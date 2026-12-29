@@ -280,11 +280,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div class="text-on-surface-variant">
                   <span class="text-secondary">$</span> <span id="term-command-line">whoami</span>
                 </div>
-                <div id="term-response" class="text-on-surface leading-relaxed">
-                  Rodolfo Olguín · Brupek Asesores.<br>
-                  Ingeniero en TIC &amp; Analista Programador.<br>
-                  +10 años en soporte, sistemas y operación TI en Chile.
-                </div>
+                <div id="term-response" class="text-on-surface leading-relaxed"><strong class="text-secondary">Rodolfo Olguín · Chile</strong>
+<p style="margin-top:8px">Soy ingeniero en TIC y analista programador. Llevo más de 10 años en soporte, administración de sistemas y operaciones de TI.</p>
+<p style="margin-top:8px">En Brupek Asesores trabajo con equipos de logística, finanzas y ventas. Identifico tareas repetitivas y desarrollo herramientas para automatizarlas.</p>
+<p style="margin-top:8px">Dos ejemplos de mi trabajo son <a class="text-primary underline" href="https://wastos.cl/" target="_blank" rel="noopener noreferrer">Wastos</a>, para registrar gastos desde boletas, y <a class="text-primary underline" href="#proyectos">Cargok</a>, para coordinar traslados de carga.</p></div>
               </div>
             </div>
           </div>
@@ -1050,11 +1049,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // 3. Mini Terminal Interactiva
       var COMMANDS = {
-        whoami: [
-          'Rodolfo Olguín · Brupek Asesores.',
-          'Ingeniero en TIC & Analista Programador.',
-          '+10 años en soporte, sistemas y operación TI en Chile.'
-        ],
+        whoami: [document.getElementById('term-response').innerHTML],
         servicios: [
           '· Diagnóstico de procesos & automatización con IA',
           '· Sistemas a medida (inventarios, pedidos, cotizaciones)',
