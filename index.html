@@ -116,25 +116,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       z-index: 0;
     }
 
-    /* 8-bit character sprite rendering & jump */
-    #ro-sprite-canvas {
-      width: 55px;
-      height: 90px;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
-      display: block;
-      transform: scaleX(var(--ro-facing, 1));
-      transition: transform 150ms ease-out;
-    }
-    @keyframes ro-jump {
-      0% { transform: translateY(0); }
-      40% { transform: translateY(-14px); }
-      100% { transform: translateY(0); }
-    }
-    .ro-jumping {
-      animation: ro-jump 340ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
     /* Spotlight card cursor-tracking border & surface glow */
     .spotlight-card {
       position: relative;
@@ -181,12 +162,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     @media (prefers-reduced-motion: reduce) {
       .spotlight-card::before,
       .spotlight-card::after,
-      #ro-sprite-canvas {
-        transition: none !important;
-      }
-      .ro-jumping {
-        animation: none !important;
-      }
     }
   </style>
 </head>
@@ -1072,48 +1047,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <span id="toast-message" class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">¡Correo copiado!</span>
   </div>
 
-  <!-- Asistente flotante 8-bit y globo contextual -->
-  <div class="fixed bottom-gutter-lg right-gutter-lg z-50 flex flex-col items-end gap-gutter-sm pointer-events-none">
-    <section id="ro-assistant-popover" role="dialog" aria-labelledby="ro-help-title" hidden class="pointer-events-auto w-80 bg-surface-container-low/95 backdrop-blur-md border border-primary/40 rounded-lg overflow-hidden">
-      <header class="bg-surface-container border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
-        <div class="flex items-center gap-gutter-xs min-w-0">
-          <span class="w-2 h-2 rounded-full bg-secondary-container shrink-0" aria-hidden="true"></span>
-          <h2 id="ro-help-title" class="font-mono text-mono-sm text-primary truncate" data-design-text-token="mono-sm">Ayuda · Inicio</h2>
-        </div>
-        <div class="flex items-center gap-gutter-xs shrink-0">
-          <button id="ro-minimize-btn" type="button" aria-label="Minimizar ayuda" aria-expanded="true" class="inline-flex items-center justify-center w-6 h-6 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary/50 transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
-          </button>
-          <button id="ro-close-btn" type="button" aria-label="Cerrar ayuda" class="inline-flex items-center justify-center w-6 h-6 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary/50 transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
-          </button>
-        </div>
-      </header>
-
-      <div id="ro-help-body" class="p-gutter-md flex flex-col gap-gutter-md">
-        <p id="ro-help-text" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-          Soy Rodolfo Olguín (Brupek Asesores). Usa la terminal rápida o recorre las secciones para ver cómo automatizo tareas y sistemas.
-        </p>
-
-        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Ir a sección">
-          <button type="button" data-jump="#servicios" class="ro-nav-btn px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant text-on-surface hover:text-primary hover:border-primary/50 font-mono text-mono-sm transition-colors duration-state-change">
-            <span data-design-text-token="mono-sm">Servicios</span>
-          </button>
-          <button type="button" data-jump="#proyectos" class="ro-nav-btn px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant text-on-surface hover:text-primary hover:border-primary/50 font-mono text-mono-sm transition-colors duration-state-change">
-            <span data-design-text-token="mono-sm">Proyectos</span>
-          </button>
-          <button type="button" data-jump="#contacto" class="ro-nav-btn px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant text-on-surface hover:text-secondary hover:border-secondary/50 font-mono text-mono-sm transition-colors duration-state-change">
-            <span data-design-text-token="mono-sm">Contacto</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <button id="ro-assistant-btn" type="button" aria-label="Abrir ayuda contextual de Rodolfo Olguín" aria-expanded="false" aria-controls="ro-assistant-popover" class="pointer-events-auto group p-gutter-xs rounded-lg bg-surface-container-low/85 backdrop-blur-md border border-outline-variant hover:border-primary/60 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-      <canvas id="ro-sprite-canvas" width="28" height="46" aria-hidden="true"></canvas>
-    </button>
-  </div>
-
   <script>
     (function () {
       var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1369,208 +1302,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      // 6. Personaje 8-bit Rodolfo (28x46) y Globo de Ayuda Contextual
-      var spriteCanvas = document.getElementById('ro-sprite-canvas');
-      if (spriteCanvas && spriteCanvas.getContext) {
-        var sCtx = spriteCanvas.getContext('2d');
-        var PALETTE = [
-          '#090812', '#151c30', '#25385a', '#435779', '#96613e',
-          '#e39864', '#ffcd99', '#fafafa', '#352218', '#b0bed3'
-        ];
-        var SPRITE_ROWS = [
-          '............08000',
-          '..........00888880',
-          '.........8088088088',
-          '........00000000000',
-          '........80084444448',
-          '.......000456666664',
-          '.......084456666565',
-          '.......044558845548',
-          '........44554285424',
-          '........45566556555',
-          '........45455565445',
-          '.........4845544844',
-          '..........884445440',
-          '..........48085544',
-          '.........844400880',
-          '.........19944482',
-          '........1119745499',
-          '......11211193454300',
-          '......11111109959011',
-          '.....111111113959111',
-          '.....1111111119973111',
-          '.....1121021113773111',
-          '.....1110011113973001',
-          '....12111011112973001',
-          '....111100111117730021',
-          '....111100111127730011',
-          '....111100111127931011',
-          '....111100111129921011',
-          '....122200111112301022',
-          '....244401111108801144',
-          '....8555412111011018554',
-          '....8665580111111104458',
-          '.....555480111001204458',
-          '.....84480212101111044',
-          '........01111.01111',
-          '........01111.01111',
-          '........11111.01211',
-          '........12111.01111',
-          '........1111..01111',
-          '........1121..01121',
-          '.......01111..01111',
-          '.......11111..01111',
-          '.......00330...0023',
-          '.......80838...80043',
-          '.......800338..1100238',
-          '........22882....88828'
-        ];
-
-        sCtx.clearRect(0, 0, 28, 46);
-        for (var y = 0; y < SPRITE_ROWS.length; y++) {
-          var row = SPRITE_ROWS[y];
-          for (var x = 0; x < row.length; x++) {
-            var ch = row[x];
-            if (ch !== '.') {
-              var idx = parseInt(ch, 10);
-              if (!isNaN(idx) && PALETTE[idx]) {
-                sCtx.fillStyle = PALETTE[idx];
-                sCtx.fillRect(x, y, 1, 1);
-              }
-            }
-          }
-        }
-      }
-
-      var assistantBtn = document.getElementById('ro-assistant-btn');
-      var popover = document.getElementById('ro-assistant-popover');
-      var helpTitle = document.getElementById('ro-help-title');
-      var helpText = document.getElementById('ro-help-text');
-      var helpBody = document.getElementById('ro-help-body');
-      var minBtn = document.getElementById('ro-minimize-btn');
-      var closeBtn = document.getElementById('ro-close-btn');
-      var jumpBtns = document.querySelectorAll('.ro-nav-btn');
-
-      var SECTION_HELP = {
-        inicio: {
-          title: 'Ayuda · Inicio',
-          text: 'Soy Rodolfo Olguín (Brupek Asesores). Automatizo tareas y creo sistemas para que tu equipo pierda menos tiempo copiando datos. Prueba la terminal o explora Servicios y Proyectos.'
-        },
-        servicios: {
-          title: 'Ayuda · Servicios',
-          text: 'Cubro diagnóstico de procesos, automatización con IA, sistemas internos, integración de APIs y planillas, sitios/catálogos, administración TI y creación completa de tiendas en Shopify.'
-        },
-        proyectos: {
-          title: 'Ayuda · Proyectos',
-          text: 'Explora la carta de PARDO Café, el catálogo de MedInsumos, el control de gastos en Wastos y la impresión de Etiquetas ML 4×1. Cargok, para gestión logística, está en desarrollo.'
-        },
-        contacto: {
-          title: 'Ayuda · Contacto',
-          text: '¿Tienes un proceso repetitivo o tienda por armar? Escríbeme directo a brupekassores@gmail.com o por LinkedIn. Trabajo por proyecto, remoto o híbrido en Chile.'
-        }
-      };
-
-      var currentSection = 'inicio';
-
-      function updateContextualHelp(sectionId) {
-        if (!SECTION_HELP[sectionId]) return;
-        currentSection = sectionId;
-        if (helpTitle) helpTitle.textContent = SECTION_HELP[sectionId].title;
-        if (helpText) helpText.textContent = SECTION_HELP[sectionId].text;
-      }
-
-      if ('IntersectionObserver' in window) {
-        var secObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              updateContextualHelp(entry.target.id);
-            }
-          });
-        }, { threshold: 0.35 });
-
-        ['inicio', 'servicios', 'proyectos', 'contacto'].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) secObserver.observe(el);
-        });
-      }
-
-      // Mirar hacia el puntero
-      window.addEventListener('pointermove', function (e) {
-        if (!assistantBtn || !spriteCanvas) return;
-        var rect = assistantBtn.getBoundingClientRect();
-        var centerX = rect.left + rect.width / 2;
-        spriteCanvas.style.setProperty('--ro-facing', e.clientX < centerX ? '-1' : '1');
-      }, { passive: true });
-
-      function openPopover() {
-        if (!popover || !assistantBtn) return;
-        popover.removeAttribute('hidden');
-        assistantBtn.setAttribute('aria-expanded', 'true');
-        if (helpBody) helpBody.removeAttribute('hidden');
-        if (minBtn) minBtn.setAttribute('aria-expanded', 'true');
-      }
-
-      function closePopover() {
-        if (!popover || !assistantBtn) return;
-        popover.setAttribute('hidden', '');
-        assistantBtn.setAttribute('aria-expanded', 'false');
-      }
-
-      if (assistantBtn) {
-        assistantBtn.addEventListener('click', function () {
-          if (!prefersReduced) {
-            assistantBtn.classList.remove('ro-jumping');
-            void assistantBtn.offsetWidth;
-            assistantBtn.classList.add('ro-jumping');
-          }
-          if (popover && popover.hasAttribute('hidden')) {
-            openPopover();
-          } else {
-            closePopover();
-          }
-        });
-      }
-
-      if (minBtn && helpBody) {
-        minBtn.addEventListener('click', function () {
-          var isHidden = helpBody.hasAttribute('hidden');
-          if (isHidden) {
-            helpBody.removeAttribute('hidden');
-            minBtn.setAttribute('aria-expanded', 'true');
-          } else {
-            helpBody.setAttribute('hidden', '');
-            minBtn.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
-
-      if (closeBtn) {
-        closeBtn.addEventListener('click', closePopover);
-      }
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && popover && !popover.hasAttribute('hidden')) {
-          closePopover();
-          if (assistantBtn) assistantBtn.focus();
-        }
-      });
-
-      jumpBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var targetSel = btn.getAttribute('data-jump');
-          var targetEl = targetSel ? document.querySelector(targetSel) : null;
-          if (targetEl) {
-            targetEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
-            updateContextualHelp(targetSel.replace('#', ''));
-          }
-        });
-      });
     })();
   </script>
 
 
-<script>
- const original=document.querySelector('#ro-sprite-canvas'), avatar=new Image();
- avatar.alt='';avatar.onload=()=>{original.style.display='none';original.after(avatar);avatar.style.cssText='display:block;object-fit:contain;image-rendering:pixelated;width:'+55+'px;height:'+90+'px';const flip=()=>avatar.style.transform='scaleX('+(original.style.getPropertyValue('--ro-facing')||1)+')';new MutationObserver(flip).observe(original,{attributes:true,attributeFilter:['style']});flip()};
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)avatar.src='rodolfo.gif';
- </script></body></html>
+</body></html>
