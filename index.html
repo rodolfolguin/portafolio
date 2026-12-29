@@ -875,10 +875,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
-              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-secondary-container/40 font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">
-                <span class="w-1.5 h-1.5 rounded-full bg-secondary-container" aria-hidden="true"></span>
-                En desarrollo
-              </span>
+              <a href="https://wastos.cl/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-primary hover:underline">Visitar Wastos <span aria-hidden="true">↗</span></a>
             </footer>
           </article>
 
@@ -1013,6 +1010,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span>
               </a>
             </footer>
+          </article>
+          <article class="spotlight-card md:col-span-2 bg-surface-container-low border border-outline-variant rounded-lg overflow-hidden grid md:grid-cols-2 items-center">
+            <svg viewBox="0 0 600 300" class="w-full" role="img" aria-label="Camión de carga sobre una ruta con dos puntos de despacho">
+              <defs><pattern id="map" width="66" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><path d="M0 52V0H66" fill="none" stroke="#23485c" stroke-width="2"/></pattern></defs>
+              <path fill="#0c2031" d="M0 0H600V300H0z"/><path fill="url(#map)" d="M0 0H600V300H0z"/>
+              <path d="M65 216H158Q190 216 190 184V96Q190 62 228 62H450Q485 62 485 100V164Q485 195 530 195" stroke="#4edea3" stroke-dasharray="10 7" stroke-width="5" fill="none"/>
+              <g fill="#4edea3" stroke="#154e4d" stroke-width="9"><circle cx="65" cy="216" r="15"/><circle cx="530" cy="195" r="15"/></g>
+              <g stroke="#9defff" stroke-width="4" stroke-linejoin="round"><rect x="213" y="106" width="142" height="91" rx="7" fill="#164860"/><path d="M355 132h47l31 43v22h-78z" fill="#26849a"/><path d="M370 144h26l17 24h-43z" fill="#092236"/><path d="M234 128v46m20-46v46m20-46v46m20-46v46m20-46v46" opacity=".55"/><g fill="#0b1628"><circle cx="249" cy="202" r="17"/><circle cx="316" cy="202" r="17"/><circle cx="401" cy="202" r="17"/></g></g>
+            </svg>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-secondary">LOGÍSTICA Y TRANSPORTE</span>
+              <h3 class="font-headline text-headline-md text-on-surface">Cargok</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Coordina servicios de transporte, flota y proveedores. Reúne costos, reportes y facturación en una sola plataforma.</p>
+              <span class="self-start font-mono text-mono-sm text-primary rounded-full border border-outline-variant px-gutter-sm py-gutter-xs">En desarrollo</span>
+            </div>
           </article>
         </div>
       </section>
@@ -1450,7 +1462,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         },
         proyectos: {
           title: 'Ayuda · Proyectos',
-          text: 'Aquí ves casos reales: PARDO Café (carta web), MedInsumos (catálogo B2B de 100 ítems), Wastos (lectura de boletas por OCR, en desarrollo) y Etiquetas ML 4×1 (agrupa PDF en tu navegador).'
+          text: 'Explora la carta de PARDO Café, el catálogo de MedInsumos, el control de gastos en Wastos y la impresión de Etiquetas ML 4×1. Cargok, para gestión logística, está en desarrollo.'
         },
         contacto: {
           title: 'Ayuda · Contacto',
