@@ -3,7 +3,7 @@
 > Consultor tecnológico en Chile. Trabaja por proyecto en modalidad remota o híbrida. Su experiencia incluye más de diez años de soporte, administración de sistemas y operación tecnológica.
 
 ## Servicios
-- [Consultoría y desarrollo](https://rodolfolguin.github.io/portafolio/#servicios): diagnóstico de procesos, automatización e IA, integración de API y planillas, aplicaciones a medida, sitios administrables, Shopify y administración de TI.
+- [Consultoría y desarrollo](https://rodolfolguin.github.io/portafolio/#servicios): diagnóstico de procesos, automatización e IA, integración de API y planillas, herramientas internas para empresas (cotizadores, control de inventario, seguimiento de pedidos y automatización de reportes), sitios administrables, Shopify y administración de TI.
 - [Diagnóstico interactivo](https://rodolfolguin.github.io/portafolio/#diagnostico): tres preguntas para identificar una tarea que conviene simplificar.
 
 ## Proyectos
