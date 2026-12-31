@@ -12,6 +12,7 @@
 - [MedInsumos](https://rodolfolguin.github.io/medinsumos/): catálogo de equipos e insumos médicos.
 - [Etiquetas ML](https://rodolfolguin.github.io/etiquetas-ml/): prepara hasta cuatro etiquetas por hoja en el navegador.
 - [Cargok](https://cargok.vercel.app/): plataforma de logística en desarrollo.
+- [Warber](https://warber.cl/): agenda y reservas en línea para barberías y centros de belleza.
 
 ## Skills para agentes de IA
 - [Postulaciones laborales](https://github.com/rodolfolguin/postulaciones-laborales-skill): análisis de vacantes y preparación de candidaturas.
