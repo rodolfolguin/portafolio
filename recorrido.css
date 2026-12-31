@@ -34,8 +34,8 @@ body:has(#tour[open]){overflow:hidden}
 @media(max-width:850px){.tour-panel{display:block}#tour header,#tour footer{padding:10px 14px}.tour-story{padding:16px}.tour-tabs{margin-bottom:12px}.tour-story p{font-size:14px;margin:8px 0 14px}#tour #tour-next{font-size:12px}#tour #tour-zoom{top:auto;bottom:8px;right:8px}#tour header{position:sticky;top:0;z-index:1}#tour-count{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.tour-cover:hover img{transform:none}}
 
-#proyectos .tour-cover[data-project="4"] img{aspect-ratio:1819/865;object-fit:contain}
-#proyectos .tour-cover[data-project="4"]{background:#0a213f;padding:14px 14px 50px}
+#proyectos .tour-cover[data-project="4"] img{height:100%;object-fit:contain}
+#proyectos .tour-cover[data-project="4"]{background:#0a213f;aspect-ratio:8/5;padding:12px 12px 42px}
 #proyectos .tour-cover[data-project="4"] span{bottom:8px}
 #tour.cargo .tour-shot{background:#0a213f}
 #tour.cargo:not(.zoomed) #tour-pic{height:min(58vh,545px);aspect-ratio:auto;padding:14px}
